@@ -1,0 +1,141 @@
+@import '../../app/variables.scss';
+
+.productSection {
+    padding: 50px 0; // Better breathing space
+    background: #fdfcfb;
+    display: flex;
+    justify-content: center;
+
+    .container {
+        width: 90%;
+        max-width: 1100px;
+    }
+
+    .header {
+        margin-bottom: 60px;
+        text-align: center; // Centered for better balance
+
+        .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: $gold;
+            font-weight: 800;
+            display: block;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            font-family: 'Cormorant Garamond', serif; // Matching with Reviews
+            font-style: italic;
+            color: #1a1a1a;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+
+    .card {
+        background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.03);
+        border-radius: 4px; // Sharp luxury edges
+        overflow: hidden;
+        position: relative;
+        transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+
+        &:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.06);
+            border-color: rgba($gold, 0.2);
+        }
+
+        .imageWrapper {
+            height: 320px;
+            overflow: hidden;
+            position: relative;
+            background: #f3f3f3;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .tag {
+                position: absolute;
+                top: 20px;
+                right: 20px; // Moved to right for clean look
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(10px);
+                padding: 6px 14px;
+                font-size: 0.6rem;
+                font-weight: 800;
+                letter-spacing: 2px;
+                color: #1a1a1a;
+                border-radius: 2px;
+            }
+        }
+
+        .content {
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            .info {
+                h3 {
+                    font-size: 1.2rem;
+                    font-family: 'Cormorant Garamond', serif;
+                    color: #1a1a1a;
+                    margin-bottom: 4px;
+                    font-weight: 600;
+                }
+
+                p {
+                    font-size: 1rem;
+                    color: $gold;
+                    font-weight: 600;
+                    letter-spacing: 0.5px;
+                }
+            }
+
+            .buyBtn {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                border: 1px solid #f0f0f0;
+                background: none;
+                font-size: 1.4rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                color: #333;
+
+                &:hover {
+                    background: #1a1a1a;
+                    color: #fff;
+                    border-color: #1a1a1a;
+                    transform: rotate(90deg);
+                }
+            }
+        }
+    }
+}
+
+// Mobile Responsive
+@media (max-width: 992px) {
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+}
+
+@media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; }
+    .productSection { padding: 60px 20px; }
+    .header h2 { font-size: 2.2rem; }
+}

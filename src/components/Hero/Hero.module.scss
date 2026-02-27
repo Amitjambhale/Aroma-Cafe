@@ -1,0 +1,229 @@
+@import '../../app/variables.scss';
+
+.heroWrapper {
+    min-height: 100vh;
+    background: #fdfcfb; // Rich Cream
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    perspective: 1500px;
+    padding: 80px 0;
+
+    .bgText {
+        position: absolute;
+        font-size: 20vw;
+        font-weight: 900;
+        color: rgba(0, 0, 0, 0.02);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .floatingBean1,
+    .floatingBean2 {
+        position: absolute;
+        font-size: 3.5rem;
+        filter: blur(1px);
+        opacity: 0.3;
+        z-index: 1;
+    }
+
+    .floatingBean1 {
+        top: 15%;
+        left: 8%;
+    }
+
+    .floatingBean2 {
+        bottom: 15%;
+        right: 10%;
+    }
+
+    .container {
+        max-width: 1300px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 0 5%;
+        z-index: 2;
+    }
+
+    .content {
+        flex: 1.2;
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: $gold;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+
+            .dot {
+                width: 6px;
+                height: 6px;
+                background: $gold;
+                border-radius: 50%;
+            }
+        }
+
+        h1 {
+            // Clamp responsive font size: (mobile, view-width, max-size)
+            font-size: clamp(3.5rem, 6vw, 5.5rem);
+            line-height: 1.1; // Thoda gap zaroori hai serif fonts ke liye
+            color: #1a1a1a; // Agar $dark variable nahi chal raha toh direct use karein
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 30px;
+            font-weight: 700;
+
+            .gradientText {
+                // 1. Text fill color transparent hona chahiye gradient dikhne ke liye
+                color: transparent;
+
+                // 2. Gradient Color
+                background-image: linear-gradient(45deg, #c5a059, #8b6e4b); // $gold fallback
+
+                // 3. Clipping (Standard and Webkit)
+                background-clip: text;
+                -webkit-background-clip: text;
+
+                // 4. Important for Safari/Chrome
+                -webkit-text-fill-color: transparent;
+
+                font-style: italic;
+                display: inline-block; // Gradient text clip ke liye zaroori hai
+            }
+        }
+
+        p {
+            margin-bottom: 40px;
+            font-size: 1.15rem;
+            color: #666;
+            max-width: 480px;
+            line-height: 1.8;
+        }
+
+        .btnGroup {
+            display: flex;
+            gap: 20px;
+
+            .primaryBtn {
+                background: $dark;
+                color: white;
+                padding: 20px 45px;
+                border-radius: 4px; // Sharp Premium Look
+                border: none;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                cursor: pointer;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            }
+
+            .glassBtn {
+                background: transparent;
+                border: 1px solid rgba(0, 0, 0, 0.1);
+                padding: 20px 45px;
+                border-radius: 4px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                cursor: pointer;
+            }
+        }
+    }
+
+    .imageContainer {
+        flex: 0.8;
+        display: flex;
+        justify-content: flex-end;
+        position: relative;
+        transform-style: preserve-3d;
+
+        .archFrame {
+            width: 420px;
+            height: 600px;
+            border-radius: 210px 210px 20px 20px;
+            position: relative;
+            box-shadow: 40px 40px 80px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            background: #fff;
+            padding: 10px;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 200px 200px 10px 10px;
+            }
+
+            .glassOverlay {
+                position: absolute;
+                bottom: 40px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: rgba(255, 255, 255, 0.2);
+                backdrop-filter: blur(10px);
+                padding: 10px 25px;
+                border-radius: 40px;
+                color: white;
+                font-weight: 800;
+                font-size: 0.7rem;
+                letter-spacing: 2px;
+                border: 1px solid rgba(255, 255, 255, 0.3);
+            }
+        }
+
+        .floatingTag {
+            position: absolute;
+            top: 20%;
+            left: -40px;
+            background: white;
+            padding: 25px;
+            box-shadow: 20px 20px 50px rgba(0, 0, 0, 0.05);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+            border-left: 4px solid $gold;
+
+            strong {
+                font-size: 1.5rem;
+                color: $dark;
+            }
+
+            small {
+                font-size: 0.7rem;
+                letter-spacing: 1px;
+                color: #999;
+                font-weight: 700;
+            }
+        }
+    }
+}
+
+@media (max-width: 992px) {
+    .container {
+        flex-direction: column;
+        text-align: center;
+        gap: 60px;
+    }
+
+    .imageContainer {
+        justify-content: center;
+
+        .floatingTag {
+            left: 10%;
+        }
+    }
+
+    .content h1 {
+        font-size: 3.5rem;
+    }
+}

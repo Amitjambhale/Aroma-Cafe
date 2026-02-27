@@ -1,0 +1,151 @@
+@import '../../app/variables.scss';
+
+.wrapper {
+    padding: 100px 5% 60px;
+    background: #fdfcfb;
+    min-height: 100vh;
+    font-family: 'Cormorant Garamond', serif;
+
+    .header {
+        text-align: center;
+        margin-bottom: 40px;
+
+        .label {
+            font-size: 0.65rem;
+            letter-spacing: 4px;
+            color: $gold;
+            font-family: sans-serif;
+            font-weight: 800;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin: 15px 0 30px;
+
+            span {
+                font-style: italic;
+                color: #bbb;
+            }
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+
+            button {
+                background: none;
+                border: none;
+                font-size: 0.7rem;
+                letter-spacing: 2px;
+                color: #999;
+                cursor: pointer;
+                transition: 0.3s;
+                padding-bottom: 4px;
+
+                &.active {
+                    color: #000;
+                    border-bottom: 1px solid $gold;
+                }
+            }
+        }
+    }
+
+    .grid {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 30px;
+    }
+
+    .card {
+        background: #fff;
+
+        .imgBox {
+            height: 380px;
+            position: relative;
+            overflow: hidden;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: 0.8s ease;
+            }
+
+            .hoverUI {
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.2);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                opacity: 0;
+                transition: 0.4s;
+                backdrop-filter: blur(4px);
+
+                button {
+                    background: #fff;
+                    border: none;
+                    padding: 10px 20px;
+                    font-size: 0.7rem;
+                    letter-spacing: 1px;
+                    cursor: pointer;
+                }
+            }
+
+            &:hover {
+                img {
+                    transform: scale(1.05);
+                }
+
+                .hoverUI {
+                    opacity: 1;
+                }
+            }
+        }
+
+        .info {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+
+            h3 {
+                font-size: 1.2rem;
+                color: #111;
+                margin-bottom: 4px;
+            }
+
+            span {
+                font-size: 0.6rem;
+                color: $gold;
+                font-family: sans-serif;
+                letter-spacing: 1px;
+                font-weight: 700;
+            }
+
+            p {
+                font-size: 1.1rem;
+                color: #888;
+                font-weight: 500;
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .wrapper {
+        padding-top: 100px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header .filters {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+}

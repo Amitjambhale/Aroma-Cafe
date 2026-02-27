@@ -1,0 +1,180 @@
+@import '../../app/variables.scss';
+
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 70px; // Navbar ki height fix kar di
+  z-index: 2000;
+  display: flex;
+  align-items: center; // Vertical alignment center
+  transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+  background: transparent;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+
+  &.scrolled {
+    height: 60px;
+    background: rgba(253, 252, 251, 0.9);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+
+    // Jab scroll ho, tab logo ko thoda chota kar do taaki bahar na nikle
+    .logoImg {
+      height: 55px; // 65px se kam karke 50px kar di
+      margin-top: 0;
+      margin-bottom: 0; // Negative margin hata di taaki andar fit ho jaye
+    }
+  }
+
+  .container {
+    width: 90%;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%; // Container puri height lega
+  }
+
+
+  .logoImg {
+    height: 65px; // Height badha di
+    width: auto;
+    object-fit: contain;
+    display: block;
+    transition: smooth 0.3s;
+
+    // Navbar ki height disturb na ho isliye ye trick use karein
+    margin-top: 5px;
+    margin-bottom: -15px; // Negative margin se navbar ki height fix rahegi
+
+    &:hover {
+      transform: scale(1.05); // Chhota sa zoom effect
+    }
+  }
+
+  .navLinks {
+    display: flex;
+    list-style: none;
+    gap: 45px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+
+    li {
+      position: relative;
+
+      a {
+        text-decoration: none;
+        color: #666;
+        font-size: 0.80rem;
+        font-family: sans-serif;
+        font-weight: 800;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+        transition: 0.3s;
+
+        &.active {
+          color: #000;
+        }
+
+        &:hover {
+          color: #000;
+        }
+      }
+
+      .underline {
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: $gold;
+      }
+    }
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    .iconBtn {
+      color: #111;
+      transition: 0.3s;
+
+      &:hover {
+        color: $gold;
+      }
+    }
+
+    .cartBtn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+
+      .cartCount {
+        font-size: 0.6rem;
+        background: #111;
+        color: #fff;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: -8px;
+        right: -8px;
+      }
+    }
+
+    .menuToggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #111;
+    }
+  }
+}
+
+.mobileOverlay {
+  position: fixed;
+  inset: 0;
+  background: #fdfcfb;
+  z-index: 1999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .mobileLinks {
+    text-align: center;
+
+    div {
+      margin-bottom: 30px;
+    }
+
+    a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      text-decoration: none;
+      color: #111;
+      font-style: italic;
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .navLinks {
+    display: none;
+  }
+
+  .navbar .actions .menuToggle {
+    display: block;
+  }
+}

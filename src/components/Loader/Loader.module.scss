@@ -1,0 +1,48 @@
+@use '../../app/variables' as *;
+
+.loaderWrapper {
+    position: fixed;
+    inset: 0;
+    background: #fdfcfb; // Aapki light theme ka color
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .content {
+        text-align: center;
+
+        .logoBox {
+            width: 120px;
+            margin: 0 auto 30px;
+
+            img {
+                width: 100%;
+                height: auto;
+                filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.05));
+            }
+        }
+
+        .progressContainer {
+            width: 200px;
+            height: 2px;
+            background: rgba(0, 0, 0, 0.05);
+            margin: 0 auto 20px;
+            overflow: hidden;
+            position: relative;
+
+            .progressBar {
+                height: 100%;
+                background: $gold; // Champagne Gold color
+            }
+        }
+
+        p {
+            font-family: sans-serif;
+            font-size: 0.6rem;
+            letter-spacing: 5px;
+            color: #999;
+            text-transform: uppercase;
+        }
+    }
+}
